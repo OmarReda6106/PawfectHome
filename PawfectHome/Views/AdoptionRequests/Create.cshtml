@@ -1,0 +1,82 @@
+@model CreateAdoptionRequestViewModel
+@{
+    ViewData["Title"] = $"Adopt {Model.AnimalName}";
+    var imageUrl = string.IsNullOrWhiteSpace(Model.AnimalImageUrl)
+        ? "/images/pets/default-pet.svg"
+        : Model.AnimalImageUrl;
+}
+
+<section class="page-hero">
+    <div class="container py-5">
+        <p class="text-success fw-bold text-uppercase mb-2">Adoption request</p>
+        <h1 class="display-6 section-title">Request to adopt @Model.AnimalName</h1>
+        <p class="section-subtitle mb-0">Fill in your details. Your request will be saved and reviewed by the admin.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4 justify-content-center">
+        <div class="col-lg-4">
+            <div class="card feature-card overflow-hidden h-100">
+                <img src="@imageUrl" class="card-img-top animal-card-image" alt="@Model.AnimalName the @Model.AnimalType"
+                     onerror="this.onerror=null;this.src='/images/pets/default-pet.svg';" />
+                <div class="card-body p-4">
+                    <h2 class="h4">@Model.AnimalName</h2>
+                    <p class="text-muted mb-2">@Model.AnimalBreed</p>
+                    <span class="detail-chip">@Model.AnimalType</span>
+                    <span class="badge bg-success rounded-pill px-3 py-2">Available for adoption</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card dashboard-card">
+                <div class="card-body p-4 p-lg-5">
+                    <form asp-action="Create" method="post" novalidate>
+                        <input asp-for="AnimalId" type="hidden" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label fw-semibold"></label>
+                            <input asp-for="FullName" class="form-control form-control-lg" autocomplete="name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                            <input asp-for="PhoneNumber" class="form-control form-control-lg" autocomplete="tel" placeholder="Example: 01001234567" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Address" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Address" class="form-control" rows="3" autocomplete="street-address"></textarea>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Message" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Message" class="form-control" rows="4" maxlength="1000"
+                                      data-character-counter="messageCounter"
+                                      placeholder="Tell us a little about your home and experience with pets."></textarea>
+                            <div class="d-flex justify-content-between">
+                                <span asp-validation-for="Message" class="text-danger"></span>
+                                <small id="messageCounter" class="text-muted"></small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill px-4">Send adoption request</button>
+                            <a asp-controller="Animals" asp-action="Details" asp-route-id="@Model.AnimalId"
+                               class="btn btn-outline-secondary btn-lg rounded-pill px-4">Back to @Model.AnimalName</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

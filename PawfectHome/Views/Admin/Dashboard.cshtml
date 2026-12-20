@@ -14,6 +14,7 @@
             <div class="d-flex flex-wrap gap-2">
                 <a asp-controller="Admin" asp-action="Create" class="btn btn-success rounded-pill px-4">+ Add animal</a>
                 <a asp-controller="Admin" asp-action="Animals" class="btn btn-outline-success rounded-pill px-4">Manage animals</a>
+                <a asp-controller="Admin" asp-action="AdoptionRequests" class="btn btn-outline-success rounded-pill px-4">Adoption requests (@Model.PendingAdoptionRequests pending)</a>
             </div>
         </div>
     </div>
@@ -87,6 +88,39 @@
                     <p class="mb-3">No animals have been added yet.</p>
                     <a asp-controller="Admin" asp-action="Create" class="btn btn-success rounded-pill">Add the first animal</a>
                 </div>
+            }
+        </div>
+    </div>
+
+    <div class="card dashboard-card mt-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <h2 class="h4 mb-0">Recent adoption requests</h2>
+                <a asp-controller="Admin" asp-action="AdoptionRequests" class="fw-semibold text-decoration-none">View all requests →</a>
+            </div>
+            @if (Model.RecentAdoptionRequests.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Pet</th><th>Applicant</th><th>Sent</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+                        <tbody>
+                        @foreach (var request in Model.RecentAdoptionRequests)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@request.Animal.Name</td>
+                                <td>@request.FullName<div class="small text-muted">@request.User.Email</div></td>
+                                <td>@request.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                                <td><partial name="_AdoptionRequestStatus" model="@request.Status" /></td>
+                                <td class="text-end"><a asp-controller="Admin" asp-action="AdoptionRequestDetails" asp-route-id="@request.Id" class="btn btn-sm btn-success rounded-pill">Review</a></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state text-center p-4"><p class="mb-0">No adoption requests have been sent yet.</p></div>
             }
         </div>
     </div>

@@ -1,0 +1,12 @@
+@model AdoptionRequestStatus
+@{
+    var (label, cssClass) = Model switch
+    {
+        AdoptionRequestStatus.Pending => ("Pending review", "bg-warning text-dark"),
+        AdoptionRequestStatus.Approved => ("Approved", "bg-success"),
+        AdoptionRequestStatus.Rejected => ("Rejected", "bg-danger"),
+        AdoptionRequestStatus.Cancelled => ("Cancelled", "bg-secondary"),
+        _ => (Model.ToString(), "bg-secondary")
+    };
+}
+<span class="badge @cssClass rounded-pill px-3 py-2">@label</span>

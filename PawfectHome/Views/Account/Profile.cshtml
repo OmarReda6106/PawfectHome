@@ -38,10 +38,10 @@
             </div>
             <div class="col-md-4">
                 <div class="card feature-card h-100"><div class="card-body p-4">
-                    <div class="feature-icon mb-3">＋</div>
-                    <h2 class="h5">Add a new animal</h2>
-                    <p class="text-muted">Create a profile for a cat or dog waiting for a home.</p>
-                    <a asp-controller="Admin" asp-action="Create" class="btn btn-success rounded-pill">Add animal</a>
+                    <div class="feature-icon mb-3">✓</div>
+                    <h2 class="h5">Adoption requests</h2>
+                    <p class="text-muted">Review requests and approve or reject them.</p>
+                    <a asp-controller="Admin" asp-action="AdoptionRequests" class="btn btn-success rounded-pill">Review requests</a>
                 </div></div>
             </div>
         }
@@ -50,9 +50,9 @@
             <div class="col-md-4">
                 <div class="card feature-card h-100"><div class="card-body p-4">
                     <div class="feature-icon mb-3">♥</div>
-                    <h2 class="h5">Start with a featured pet</h2>
-                    <p class="text-muted">Return home to see pets selected for you.</p>
-                    <a asp-controller="Home" asp-action="Index" class="btn btn-success rounded-pill">Go home</a>
+                    <h2 class="h5">My adoption requests</h2>
+                    <p class="text-muted">Track your requests and see the admin decision.</p>
+                    <a asp-controller="AdoptionRequests" asp-action="Index" class="btn btn-success rounded-pill">View my requests</a>
                 </div></div>
             </div>
             <div class="col-md-4">

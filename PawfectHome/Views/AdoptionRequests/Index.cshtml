@@ -1,0 +1,80 @@
+@model List<AdoptionRequest>
+@{
+    ViewData["Title"] = "My Adoption Requests";
+}
+
+<section class="page-hero">
+    <div class="container py-5">
+        <p class="text-success fw-bold text-uppercase mb-2">My account</p>
+        <h1 class="display-6 section-title">My adoption requests</h1>
+        <p class="section-subtitle mb-0">Track every request you sent and see the admin decision.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var request in Model)
+            {
+                var imageUrl = string.IsNullOrWhiteSpace(request.Animal.ImageUrl)
+                    ? "/images/pets/default-pet.svg"
+                    : request.Animal.ImageUrl;
+                <div class="col-md-6 col-xl-4">
+                    <article class="card feature-card overflow-hidden h-100">
+                        <img src="@imageUrl" class="card-img-top animal-card-image" alt="@request.Animal.Name the @request.Animal.Type"
+                             onerror="this.onerror=null;this.src='/images/pets/default-pet.svg';" />
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h2 class="h4 mb-1">@request.Animal.Name</h2>
+                                    <p class="text-muted mb-0">@request.Animal.Breed · @request.Animal.Type</p>
+                                </div>
+                                <partial name="_AdoptionRequestStatus" model="@request.Status" />
+                            </div>
+
+                            <dl class="row small mt-3 mb-3">
+                                <dt class="col-5">Sent</dt>
+                                <dd class="col-7">@request.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</dd>
+                                <dt class="col-5">Phone</dt>
+                                <dd class="col-7">@request.PhoneNumber</dd>
+                                @if (request.ReviewedAtUtc is not null)
+                                {
+                                    <dt class="col-5">Reviewed</dt>
+                                    <dd class="col-7">@request.ReviewedAtUtc.Value.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</dd>
+                                }
+                            </dl>
+
+                            @if (!string.IsNullOrWhiteSpace(request.AdminNote))
+                            {
+                                <div class="alert alert-light border small">
+                                    <strong>Admin note:</strong> @request.AdminNote
+                                </div>
+                            }
+
+                            <div class="mt-auto d-flex flex-wrap gap-2">
+                                <a asp-controller="Animals" asp-action="Details" asp-route-id="@request.AnimalId"
+                                   class="btn btn-outline-success rounded-pill">View pet</a>
+                                @if (request.Status == AdoptionRequestStatus.Pending)
+                                {
+                                    <form asp-action="Cancel" asp-route-id="@request.Id" method="post"
+                                          data-confirm-message="Cancel your adoption request for @request.Animal.Name?">
+                                        <button type="submit" class="btn btn-outline-danger rounded-pill">Cancel request</button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state text-center p-5">
+            <h2 class="h4">No adoption requests yet</h2>
+            <p class="text-muted">When you request to adopt a pet, it will appear here.</p>
+            <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill px-4">Meet available pets</a>
+        </div>
+    }
+</section>

@@ -35,4 +35,6 @@ public class Animal
 
     [Display(Name = "Available for adoption")]
     public bool IsAvailable { get; set; } = true;
+
+    public ICollection<AdoptionRequest> AdoptionRequests { get; set; } = new List<AdoptionRequest>();
 }

@@ -1,6 +1,9 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PawfectHome.Data;
+using PawfectHome.Models;
+using PawfectHome.ViewModels;
 
 namespace PawfectHome.Controllers;
 
@@ -53,6 +56,16 @@ public class AnimalsController : Controller
             return NotFound();
         }
 
-        return View(animal);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var hasPendingRequest = userId is not null && await _context.AdoptionRequests.AnyAsync(r =>
+            r.AnimalId == animal.Id &&
+            r.UserId == userId &&
+            r.Status == AdoptionRequestStatus.Pending);
+
+        return View(new AnimalDetailsViewModel
+        {
+            Animal = animal,
+            HasPendingRequest = hasPendingRequest
+        });
     }
 }

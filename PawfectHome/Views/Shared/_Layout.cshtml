@@ -33,6 +33,12 @@
                     <li class="nav-item">
                         <a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
                     </li>
+                    @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="AdoptionRequests" asp-action="Index">My Requests</a>
+                        </li>
+                    }
                     @if (User.IsInRole("Admin"))
                     {
                         <li class="nav-item">
@@ -40,6 +46,9 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Admin" asp-action="Animals">Manage Animals</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="AdoptionRequests">Adoption Requests</a>
                         </li>
                     }
                 </ul>
