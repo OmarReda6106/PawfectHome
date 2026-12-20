@@ -1,0 +1,82 @@
+@model Animal
+@{
+    ViewData["Title"] = Model.Name;
+    var imageUrl = string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? "/images/pets/default-pet.svg"
+        : Model.ImageUrl;
+}
+
+<section class="container py-5">
+    <a asp-controller="Animals" asp-action="Index" class="text-decoration-none fw-semibold">← Back to available pets</a>
+
+    <article class="card details-card overflow-hidden mt-3">
+        <div class="row g-0">
+            <div class="col-lg-6">
+                <img src="@imageUrl" class="details-image" alt="@Model.Name the @Model.Type"
+                     onerror="this.onerror=null;this.src='/images/pets/default-pet.svg';" />
+            </div>
+            <div class="col-lg-6">
+                <div class="card-body p-4 p-lg-5">
+                    <span class="badge @(Model.IsAvailable ? "bg-success" : "bg-secondary") rounded-pill px-3 py-2">
+                        @(Model.IsAvailable ? "Available for adoption" : "Already adopted")
+                    </span>
+                    <h1 class="display-5 section-title mt-3">@Model.Name</h1>
+                    <p class="fs-5 text-muted">@Model.Breed</p>
+
+                    <div class="d-flex flex-wrap gap-2 my-4">
+                        <span class="detail-chip">@Model.Type</span>
+                        <span class="detail-chip">@Model.Gender</span>
+                        <span class="detail-chip">@Model.Age @(Model.Age == 1 ? "year" : "years") old</span>
+                    </div>
+
+                    <h2 class="h5">About @Model.Name</h2>
+                    <p class="text-muted fs-5">@Model.Description</p>
+
+                    @if (Model.IsAvailable)
+                    {
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="alert alert-success">
+                                You are signed in and ready to take the next step. Contact our team and mention <strong>@Model.Name</strong>.
+                            </div>
+                            <a href="mailto:hello@pawfecthome.example?subject=Adoption%20interest%20in%20@Uri.EscapeDataString(Model.Name)"
+                               class="btn btn-success btn-lg rounded-pill px-4">
+                                Ask about adopting @Model.Name
+                            </a>
+                        }
+                        else
+                        {
+                            <p class="text-muted">Create a free account to start your adoption journey.</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a asp-controller="Account" asp-action="Register"
+                                   asp-route-returnUrl="@Url.Action("Details", "Animals", new { id = Model.Id })"
+                                   class="btn btn-success btn-lg rounded-pill px-4">Register to adopt</a>
+                                <a asp-controller="Account" asp-action="Login"
+                                   asp-route-returnUrl="@Url.Action("Details", "Animals", new { id = Model.Id })"
+                                   class="btn btn-outline-success btn-lg rounded-pill px-4">Log in</a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary">
+                            @Model.Name has already found a forever home. Another pet is still waiting for you.
+                        </div>
+                        <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill px-4">
+                            Meet available pets
+                        </a>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <hr class="my-4" />
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Admin" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-success rounded-pill">Edit animal</a>
+                            <a asp-controller="Admin" asp-action="Animals" class="btn btn-outline-secondary rounded-pill">Manage all animals</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </article>
+</section>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Luna">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff3e4"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="105" cy="95" r="58" fill="#ffffff" opacity=".55"/><circle cx="705" cy="500" r="95" fill="#2e7d32" opacity=".10"/><circle cx="675" cy="105" r="34" fill="#2e7d32" opacity=".13"/>
+<g fill="#2e7d32" opacity=".18"><ellipse cx="112" cy="492" rx="30" ry="24"/><circle cx="72" cy="462" r="15"/><circle cx="105" cy="448" r="16"/><circle cx="140" cy="462" r="15"/><ellipse cx="690" cy="205" rx="24" ry="19"/><circle cx="658" cy="181" r="12"/><circle cx="685" cy="169" r="13"/><circle cx="713" cy="181" r="12"/></g>
+<path d="M245 245 L285 120 L390 205 Z" fill="#8b93a7"/><path d="M555 245 L515 120 L410 205 Z" fill="#8b93a7"/><path d="M272 218 L292 158 L350 205 Z" fill="#f7c8d3"/><path d="M528 218 L508 158 L450 205 Z" fill="#f7c8d3"/>
+<ellipse cx="400" cy="335" rx="190" ry="175" fill="#8b93a7"/>
+<ellipse cx="325" cy="325" rx="24" ry="32" fill="#263238"/><ellipse cx="475" cy="325" rx="24" ry="32" fill="#263238"/>
+<circle cx="333" cy="313" r="8" fill="#fff"/><circle cx="483" cy="313" r="8" fill="#fff"/>
+<ellipse cx="400" cy="390" rx="82" ry="58" fill="#ffffff" opacity=".72"/><path d="M382 365 Q400 350 418 365 Q410 386 400 386 Q390 386 382 365Z" fill="#e5738c"/><path d="M400 386 Q400 405 378 410 M400 386 Q400 405 422 410" stroke="#f4b8c1" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M205 365 L315 385 M215 420 L318 405 M595 365 L485 385 M585 420 L482 405" stroke="#f4b8c1" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<path d="M300 535 Q400 475 500 535 L520 600 L280 600Z" fill="#f4b8c1" opacity=".88"/>
+<path d="M350 520 Q400 552 450 520 L438 565 Q400 588 362 565Z" fill="#2e7d32"/>
+<circle cx="400" cy="548" r="17" fill="#ffd54f"/><text x="400" y="555" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#33691e">♥</text>
+</svg>

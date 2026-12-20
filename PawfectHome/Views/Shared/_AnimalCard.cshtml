@@ -1,0 +1,36 @@
+@model Animal
+@{
+    var imageUrl = string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? "/images/pets/default-pet.svg"
+        : Model.ImageUrl;
+}
+<article class="card animal-card h-100 border-0"
+         data-animal-card
+         data-search="@($"{Model.Name} {Model.Breed} {Model.Type} {Model.Gender} {Model.Description}".ToLowerInvariant())"
+         data-type="@Model.Type"
+         data-gender="@Model.Gender">
+    <div class="animal-image-wrap">
+        <img src="@imageUrl" class="card-img-top animal-image" alt="@Model.Name the @Model.Type"
+             onerror="this.onerror=null;this.src='/images/pets/default-pet.svg';" />
+        <span class="badge status-badge @(Model.IsAvailable ? "bg-success" : "bg-secondary")">
+            @(Model.IsAvailable ? "Available" : "Adopted")
+        </span>
+    </div>
+    <div class="card-body d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+            <h3 class="h5 card-title mb-1">@Model.Name</h3>
+            <span class="pet-type">@Model.Type</span>
+        </div>
+        <p class="text-muted mb-2">@Model.Breed</p>
+        <p class="animal-meta mb-3">
+            <span>@Model.Age @(Model.Age == 1 ? "year" : "years") old</span>
+            <span aria-hidden="true">•</span>
+            <span>@Model.Gender</span>
+        </p>
+        <p class="card-text animal-description">@Model.Description</p>
+        <a asp-controller="Animals" asp-action="Details" asp-route-id="@Model.Id"
+           class="btn btn-success mt-auto rounded-pill">
+            Meet @Model.Name
+        </a>
+    </div>
+</article>

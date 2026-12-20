@@ -1,0 +1,78 @@
+@model List<Animal>
+@{
+    ViewData["Title"] = "Adopt a Pet";
+    var search = ViewData["Search"] as string;
+    var selectedType = ViewData["Type"] as string;
+    var selectedGender = ViewData["Gender"] as string;
+}
+
+<section class="page-hero">
+    <div class="container py-5">
+        <p class="text-success fw-bold text-uppercase mb-2">Available for adoption</p>
+        <h1 class="display-5 section-title">Find your new best friend</h1>
+        <p class="section-subtitle fs-5 mb-0">
+            Search and filter our available cats and dogs. The results update as you type.
+        </p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <form method="get" asp-controller="Animals" asp-action="Index" class="card filter-card mb-4">
+        <div class="card-body p-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-5">
+                    <label for="search" class="form-label fw-semibold">Search by name, breed, or personality</label>
+                    <input id="search" name="search" value="@search" class="form-control"
+                           placeholder="Try Luna, Labrador, or friendly..." data-live-search />
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <label for="type" class="form-label fw-semibold">Type</label>
+                    <select id="type" name="type" class="form-select" data-live-type>
+                        <option value="">All types</option>
+                        <option value="Cat" selected="@(selectedType == "Cat")">Cats</option>
+                        <option value="Dog" selected="@(selectedType == "Dog")">Dogs</option>
+                    </select>
+                </div>
+                <div class="col-md-3 col-lg-2">
+                    <label for="gender" class="form-label fw-semibold">Gender</label>
+                    <select id="gender" name="gender" class="form-select" data-live-gender>
+                        <option value="">All genders</option>
+                        <option value="Female" selected="@(selectedGender == "Female")">Female</option>
+                        <option value="Male" selected="@(selectedGender == "Male")">Male</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-success rounded-pill px-4 flex-grow-1">Search</button>
+                    <a asp-controller="Animals" asp-action="Index" class="btn btn-outline-success rounded-pill px-4">Reset</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <p class="text-muted fw-semibold" data-result-count>@Model.Count @(Model.Count == 1 ? "pet" : "pets") found</p>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var animal in Model)
+            {
+                <div class="col-sm-6 col-lg-4" data-animal-column>
+                    <partial name="_AnimalCard" model="animal" />
+                </div>
+            }
+        </div>
+        <div class="empty-state text-center p-5 d-none" data-empty-state>
+            <h2 class="h4">No pets match your search</h2>
+            <p class="text-muted">Try a different name, breed, type, or gender.</p>
+            <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill px-4">Show all available pets</a>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state text-center p-5">
+            <h2 class="h4">No available pets match your search</h2>
+            <p class="text-muted">Try removing a filter or check again soon.</p>
+            <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill px-4">Show all available pets</a>
+        </div>
+    }
+</section>

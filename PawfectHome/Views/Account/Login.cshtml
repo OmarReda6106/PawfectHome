@@ -1,0 +1,55 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<section class="auth-shell">
+    <div class="container d-flex justify-content-center">
+        <div class="card auth-card">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <span class="eyebrow">🐾 Welcome back</span>
+                    <h1 class="h2 section-title mt-3">Log in to Pawfect Home</h1>
+                    <p class="text-muted mb-0">Your future best friend is happy to see you again.</p>
+                </div>
+
+                <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <div class="password-wrap">
+                            <input asp-for="Password" class="form-control pe-5" autocomplete="current-password"
+                                   placeholder="Enter your password" />
+                            <button type="button" class="password-toggle" data-password-toggle="Password">Show</button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg rounded-pill w-100">Log in</button>
+                </form>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                    New to Pawfect Home?
+                    <a asp-controller="Account" asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]">Create an account</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

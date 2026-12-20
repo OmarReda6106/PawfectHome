@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pawfect Home</title>
+    <meta name="description" content="Pawfect Home connects homeless cats and dogs with loving families." />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-paw" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" role="img"><ellipse cx="32" cy="43" rx="15" ry="12"/><circle cx="13" cy="30" r="7"/><circle cx="25" cy="19" r="8"/><circle cx="40" cy="19" r="8"/><circle cx="52" cy="30" r="7"/></svg>
+                </span>
+                <span>Pawfect <strong>Home</strong></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Animals" asp-action="Index">Adopt a Pet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="About">About Us</a>
+                    </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="Animals">Manage Animals</a>
+                        </li>
+                    }
+                </ul>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+                        <a class="btn btn-outline-success rounded-pill px-3" asp-controller="Account" asp-action="Profile">
+                            @(User.IsInRole("Admin") ? "Admin" : "My Account")
+                        </a>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-success rounded-pill px-3">Log out</button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-success rounded-pill px-3" asp-controller="Account" asp-action="Login">Log in</a>
+                        <a class="btn btn-success rounded-pill px-3" asp-controller="Account" asp-action="Register">Register</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main role="main">
+    @if (TempData["Success"] is string successMessage)
+    {
+        <div class="container mt-3">
+            <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                @successMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+    @RenderBody()
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-md-5">
+                <h2 class="h5 text-white">Pawfect Home</h2>
+                <p class="mb-0">Helping homeless cats and dogs find safe, loving forever homes.</p>
+            </div>
+            <div class="col-md-3">
+                <h3 class="h6 text-white">Explore</h3>
+                <ul class="list-unstyled footer-links">
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Animals" asp-action="Index">Available pets</a></li>
+                    <li><a asp-controller="Home" asp-action="About">About us</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h3 class="h6 text-white">Contact</h3>
+                <p class="mb-1">hello@pawfecthome.example</p>
+                <p class="mb-0">Open every day, 9 AM – 6 PM</p>
+            </div>
+        </div>
+        <hr />
+        <p class="small mb-0">&copy; @DateTime.Now.Year Pawfect Home. Made with care for every paw.</p>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

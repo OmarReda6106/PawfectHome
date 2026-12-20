@@ -1,0 +1,93 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section class="page-hero">
+    <div class="container py-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+            <div>
+                <p class="text-success fw-bold text-uppercase mb-2">Admin area</p>
+                <h1 class="display-6 section-title">Dashboard</h1>
+                <p class="section-subtitle mb-0">Monitor Pawfect Home and manage every animal profile.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Admin" asp-action="Create" class="btn btn-success rounded-pill px-4">+ Add animal</a>
+                <a asp-controller="Admin" asp-action="Animals" class="btn btn-outline-success rounded-pill px-4">Manage animals</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-card h-100"><div class="card-body p-4">
+                <p class="text-muted fw-semibold mb-2">Total animals</p>
+                <div class="stat-number">@Model.TotalAnimals</div>
+                <p class="text-muted mb-0 mt-2">All profiles in the database.</p>
+            </div></div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-card h-100"><div class="card-body p-4">
+                <p class="text-muted fw-semibold mb-2">Available</p>
+                <div class="stat-number">@Model.AvailableAnimals</div>
+                <p class="text-muted mb-0 mt-2">Ready to be adopted.</p>
+            </div></div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-card h-100"><div class="card-body p-4">
+                <p class="text-muted fw-semibold mb-2">Adopted / unavailable</p>
+                <div class="stat-number">@Model.AdoptedAnimals</div>
+                <p class="text-muted mb-0 mt-2">Already in forever homes.</p>
+            </div></div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card dashboard-card h-100"><div class="card-body p-4">
+                <p class="text-muted fw-semibold mb-2">Cats / Dogs</p>
+                <div class="stat-number">@Model.Cats <span class="text-muted fs-4">/</span> @Model.Dogs</div>
+                <p class="text-muted mb-0 mt-2">Current animal mix.</p>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card dashboard-card mt-4">
+        <div class="card-body p-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <h2 class="h4 mb-0">Recently added animals</h2>
+                <a asp-controller="Admin" asp-action="Animals" class="fw-semibold text-decoration-none">View all animals →</a>
+            </div>
+
+            @if (Model.RecentAnimals.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead><tr><th>Animal</th><th>Type</th><th>Breed</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                        <tbody>
+                        @foreach (var animal in Model.RecentAnimals)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@animal.Name</td>
+                                <td>@animal.Type</td>
+                                <td>@animal.Breed</td>
+                                <td><span class="badge @(animal.IsAvailable ? "bg-success" : "bg-secondary") rounded-pill">@(animal.IsAvailable ? "Available" : "Adopted")</span></td>
+                                <td class="text-end">
+                                    <a asp-controller="Admin" asp-action="Details" asp-route-id="@animal.Id" class="btn btn-sm btn-outline-success rounded-pill">Details</a>
+                                    <a asp-controller="Admin" asp-action="Edit" asp-route-id="@animal.Id" class="btn btn-sm btn-outline-secondary rounded-pill">Edit</a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state text-center p-4">
+                    <p class="mb-3">No animals have been added yet.</p>
+                    <a asp-controller="Admin" asp-action="Create" class="btn btn-success rounded-pill">Add the first animal</a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

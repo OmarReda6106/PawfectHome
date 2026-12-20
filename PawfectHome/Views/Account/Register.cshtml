@@ -1,0 +1,61 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="auth-shell">
+    <div class="container d-flex justify-content-center">
+        <div class="card auth-card">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <span class="eyebrow">🐾 Join Pawfect Home</span>
+                    <h1 class="h2 section-title mt-3">Create your account</h1>
+                    <p class="text-muted mb-0">Register as a normal user and start meeting available pets.</p>
+                </div>
+
+                <form asp-controller="Account" asp-action="Register" method="post" novalidate>
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <div class="password-wrap">
+                            <input asp-for="Password" class="form-control pe-5" autocomplete="new-password"
+                                   placeholder="At least 8 characters" />
+                            <button type="button" class="password-toggle" data-password-toggle="Password">Show</button>
+                        </div>
+                        <div class="form-text">Use uppercase, lowercase, a number, and a symbol.</div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
+                        <div class="password-wrap">
+                            <input asp-for="ConfirmPassword" class="form-control pe-5" autocomplete="new-password"
+                                   placeholder="Repeat your password" />
+                            <button type="button" class="password-toggle" data-password-toggle="ConfirmPassword">Show</button>
+                        </div>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg rounded-pill w-100">Create account</button>
+                </form>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                    Already have an account?
+                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">Log in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

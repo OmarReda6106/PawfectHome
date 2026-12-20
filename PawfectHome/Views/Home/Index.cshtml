@@ -1,0 +1,153 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    var isAdmin = User.IsInRole("Admin");
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="hero">
+    <div class="container py-5 py-lg-6">
+        <div class="row align-items-center g-5 py-lg-4">
+            <div class="col-lg-6">
+                <span class="eyebrow">🐾 @Model.AvailableAnimals pets are waiting for a family</span>
+                <h1 class="mt-4">Give a Pet a Home, <span>Give Yourself Love.</span></h1>
+                <p class="hero-copy mt-4">
+                    Pawfect Home connects homeless cats and dogs with kind people who are ready
+                    to give them safety, care, and a forever family. Browse our available pets
+                    and meet the friend who has been waiting for you.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Animals" asp-action="Index" class="btn btn-success btn-lg rounded-pill px-4">
+                        Meet available pets
+                    </a>
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-success btn-lg rounded-pill px-4">
+                            Open admin dashboard
+                        </a>
+                    }
+                    else if (isSignedIn)
+                    {
+                        <a asp-controller="Account" asp-action="Profile" class="btn btn-outline-success btn-lg rounded-pill px-4">
+                            View my account
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-success btn-lg rounded-pill px-4">
+                            Create free account
+                        </a>
+                    }
+                </div>
+
+                @if (isAdmin)
+                {
+                    <p class="mt-4 mb-0 text-success fw-semibold">Welcome back, Admin. You can manage every animal from the dashboard.</p>
+                }
+                else if (isSignedIn)
+                {
+                    <p class="mt-4 mb-0 text-success fw-semibold">Welcome back! Your next best friend may be below.</p>
+                }
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-image-card">
+                    <img src="~/images/pets/dog-max.svg" alt="A happy dog waiting for adoption" />
+                    <div class="hero-stat">
+                        <strong class="d-block fs-4 text-success">@Model.AdoptedAnimals happy adoptions</strong>
+                        <span class="text-muted">and many more tails to wag</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card stat-card h-100"><div class="card-body p-4">
+                <div class="stat-number">@Model.TotalAnimals</div>
+                <h2 class="h5 mt-2">Pets in our care</h2>
+                <p class="text-muted mb-0">Cats and dogs currently listed by Pawfect Home.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100"><div class="card-body p-4">
+                <div class="stat-number">@Model.AvailableAnimals</div>
+                <h2 class="h5 mt-2">Ready for adoption</h2>
+                <p class="text-muted mb-0">Friendly pets waiting to meet their new families.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100"><div class="card-body p-4">
+                <div class="stat-number">@Model.AdoptedAnimals</div>
+                <h2 class="h5 mt-2">Already adopted</h2>
+                <p class="text-muted mb-0">Happy endings made possible by caring adopters.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <p class="text-success fw-bold text-uppercase mb-2">Featured friends</p>
+            <h2 class="section-title display-6 mb-2">Meet some of our pets</h2>
+            <p class="section-subtitle mb-0">Every pet has a personality, a story, and a lot of love to give.</p>
+        </div>
+        <a asp-controller="Animals" asp-action="Index" class="btn btn-outline-success rounded-pill px-4">View all pets</a>
+    </div>
+
+    @if (Model.FeaturedAnimals.Any())
+    {
+        <div class="row g-4">
+            @foreach (var animal in Model.FeaturedAnimals)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <partial name="_AnimalCard" model="animal" />
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state text-center p-5">
+            <h3 class="h4">No pets are available right now</h3>
+            <p class="text-muted mb-0">Please check again soon — new friends arrive often.</p>
+        </div>
+    }
+</section>
+
+<section class="bg-white border-top border-bottom">
+    <div class="container py-5">
+        <div class="text-center mb-4">
+            <p class="text-success fw-bold text-uppercase mb-2">How adoption works</p>
+            <h2 class="section-title display-6">Three simple steps</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">1</div>
+                    <h3 class="h5">Browse and fall in love</h3>
+                    <p class="text-muted mb-0">Search by name or breed and filter cats and dogs to find a pet who fits your life.</p>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">2</div>
+                    <h3 class="h5">Create your account</h3>
+                    <p class="text-muted mb-0">Register securely with ASP.NET Core Identity so we know who is interested in adopting.</p>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">3</div>
+                    <h3 class="h5">Welcome them home</h3>
+                    <p class="text-muted mb-0">Meet your chosen pet, complete the adoption, and start a lifetime of companionship.</p>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>

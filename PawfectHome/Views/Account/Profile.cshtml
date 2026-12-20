@@ -1,0 +1,68 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "My Account";
+    var roles = ViewData["Roles"] as IList<string> ?? new List<string>();
+    var isAdmin = roles.Contains("Admin");
+}
+
+<section class="page-hero">
+    <div class="container py-5">
+        <p class="text-success fw-bold text-uppercase mb-2">@(isAdmin ? "Admin account" : "User account")</p>
+        <h1 class="display-6 section-title">Welcome, @Model.Email</h1>
+        <p class="section-subtitle mb-0">
+            You are signed in as <strong>@string.Join(", ", roles)</strong>.
+        </p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card h-100"><div class="card-body p-4">
+                <div class="feature-icon mb-3">🐾</div>
+                <h2 class="h5">Browse available pets</h2>
+                <p class="text-muted">Meet cats and dogs who are ready for adoption.</p>
+                <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill">View pets</a>
+            </div></div>
+        </div>
+
+        @if (isAdmin)
+        {
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">▦</div>
+                    <h2 class="h5">Admin dashboard</h2>
+                    <p class="text-muted">See totals and manage animal availability.</p>
+                    <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-success rounded-pill">Open dashboard</a>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">＋</div>
+                    <h2 class="h5">Add a new animal</h2>
+                    <p class="text-muted">Create a profile for a cat or dog waiting for a home.</p>
+                    <a asp-controller="Admin" asp-action="Create" class="btn btn-success rounded-pill">Add animal</a>
+                </div></div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">♥</div>
+                    <h2 class="h5">Start with a featured pet</h2>
+                    <p class="text-muted">Return home to see pets selected for you.</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-success rounded-pill">Go home</a>
+                </div></div>
+            </div>
+            <div class="col-md-4">
+                <div class="card feature-card h-100"><div class="card-body p-4">
+                    <div class="feature-icon mb-3">⌂</div>
+                    <h2 class="h5">About Pawfect Home</h2>
+                    <p class="text-muted">Learn how our adoption process works.</p>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-success rounded-pill">About us</a>
+                </div></div>
+            </div>
+        }
+    </div>
+</section>

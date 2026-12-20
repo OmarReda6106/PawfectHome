@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<section class="auth-shell">
+    <div class="container d-flex justify-content-center">
+        <div class="card auth-card text-center">
+            <div class="card-body p-5">
+                <div class="feature-icon mx-auto mb-3">!</div>
+                <h1 class="h2 section-title">Access denied</h1>
+                <p class="text-muted">
+                    This page is only for administrators. Normal users can browse pets and view their details.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                    <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill px-4">Browse pets</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-success rounded-pill px-4">Go home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

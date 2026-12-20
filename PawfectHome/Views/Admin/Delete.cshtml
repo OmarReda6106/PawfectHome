@@ -1,0 +1,34 @@
+@model Animal
+@{
+    ViewData["Title"] = $"Delete {Model.Name}";
+    var imageUrl = string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? "/images/pets/default-pet.svg"
+        : Model.ImageUrl;
+}
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card form-card overflow-hidden">
+                <img src="@imageUrl" class="w-100" style="aspect-ratio:16/7;object-fit:cover;" alt="@Model.Name"
+                     onerror="this.onerror=null;this.src='/images/pets/default-pet.svg';" />
+                <div class="card-body p-4 p-lg-5 text-center">
+                    <h1 class="h2 section-title">Delete @Model.Name?</h1>
+                    <p class="text-muted">
+                        This permanently removes the @Model.Type profile for
+                        <strong>@Model.Name</strong> (@Model.Breed) from the database.
+                        This action cannot be undone.
+                    </p>
+
+                    <form asp-controller="Admin" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                          data-confirm-message="Are you sure you want to permanently delete @Model.Name?">
+                        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                            <button type="submit" class="btn btn-danger rounded-pill px-4">Yes, delete permanently</button>
+                            <a asp-controller="Admin" asp-action="Animals" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

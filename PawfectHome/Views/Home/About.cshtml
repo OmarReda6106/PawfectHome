@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="page-hero">
+    <div class="container py-5">
+        <p class="text-success fw-bold text-uppercase mb-2">About Pawfect Home</p>
+        <h1 class="display-5 section-title">Every pet deserves a loving home.</h1>
+        <p class="section-subtitle fs-5 mb-0">
+            We help homeless cats and dogs meet responsible, caring adopters.
+        </p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+            <img src="~/images/pets/cat-luna.svg" class="img-fluid rounded-4 shadow" alt="A cat cared for by Pawfect Home" />
+        </div>
+        <div class="col-lg-6">
+            <h2 class="section-title h1">Our mission</h2>
+            <p class="text-muted fs-5">
+                Pawfect Home was created to make pet adoption simple, transparent, and joyful.
+                Visitors can browse available animals, learn about their breed, age, gender,
+                and personality, and create an account when they are ready to begin.
+            </p>
+            <p class="text-muted">
+                Our administrators keep every animal profile up to date, mark adopted pets,
+                and make sure the animals you see are ready to meet their future families.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a asp-controller="Animals" asp-action="Index" class="btn btn-success rounded-pill px-4">Browse available pets</a>
+                <a href="mailto:hello@pawfecthome.example" class="btn btn-outline-success rounded-pill px-4">Email our team</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-md-4">
+            <div class="card feature-card h-100"><div class="card-body p-4">
+                <div class="feature-icon mb-3">♥</div>
+                <h3 class="h5">Care first</h3>
+                <p class="text-muted mb-0">We present each animal honestly so adopters can choose a pet who truly fits their home.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100"><div class="card-body p-4">
+                <div class="feature-icon mb-3">✓</div>
+                <h3 class="h5">Up-to-date profiles</h3>
+                <p class="text-muted mb-0">Availability is managed by administrators and updated in the database immediately.</p>
+            </div></div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card h-100"><div class="card-body p-4">
+                <div class="feature-icon mb-3">⌂</div>
+                <h3 class="h5">Forever homes</h3>
+                <p class="text-muted mb-0">Our goal is not just an adoption day — it is a safe and happy life for every pet.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
